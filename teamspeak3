@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+: "${DISPLAY:?TeamSpeak 3 requires XWayland for keyboard input}"
+cd /opt/teamspeak3
+export QT_PLUGIN_PATH=/opt/teamspeak3/plugins
+export QT_WAYLAND_CLIENT_BUFFER_INTEGRATION=teamspeak3-egl
+export QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu
+exec ./ts3client_linux_amd64 -platform wayland "$@"

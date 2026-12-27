@@ -1,0 +1,18 @@
+--- a/src/hardwareintegration/client/wayland-egl/qwaylandglcontext.cpp
++++ b/src/hardwareintegration/client/wayland-egl/qwaylandglcontext.cpp
+@@ -442,7 +442,7 @@
+         eglSurface = window->eglSurface();
+     }
+ 
+-    if (eglSurface == EGL_NO_SURFACE && m_supportSurfaceLessContext) {
++    if (eglSurface == EGL_NO_SURFACE && !m_supportSurfaceLessContext) {
+         return false;
+     }
+ 
+--- a/src/plugins/hardwareintegration/client/wayland-egl/wayland-egl.json
++++ b/src/plugins/hardwareintegration/client/wayland-egl/wayland-egl.json
+@@ -1,3 +1,3 @@
+ {
+-    "Keys": [ "wayland-egl" ]
++    "Keys": [ "teamspeak3-egl" ]
+ }
